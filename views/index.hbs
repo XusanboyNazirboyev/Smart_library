@@ -1,0 +1,273 @@
+{{!-- ============== LANDING PAGE — Lumen Smart Library ============== --}}
+
+<!-- ░░░ HERO ░░░ -->
+<section class="relative grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center pt-6 pb-20">
+  <div class="absolute -top-10 -left-10 w-72 h-72 bg-amber-400/20 rounded-full blur-3xl -z-0"></div>
+  <div class="absolute top-40 right-0 w-80 h-80 bg-forest-500/10 rounded-full blur-3xl -z-0"></div>
+
+  <div class="relative">
+    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold tracking-wider uppercase border border-amber-400/30">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+      Smart Library · 2025
+    </span>
+    <h1 class="font-display text-5xl md:text-7xl font-semibold leading-[1.02] tracking-tight mt-5">
+      Borrow brilliance,<br/>
+      <span class="italic text-forest-600">one chapter</span> at a time.
+    </h1>
+    <p class="mt-6 text-lg text-ink/70 max-w-xl leading-relaxed">
+      Lumen — bu zamonaviy raqamli kutubxona. Kitoblarni qidiring, bron qiling,
+      Telegram bot orqali eslatmalar oling va o'qishni hech qachon to'xtatmang.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/books" class="btn btn-primary">Kolleksiyani ko'rish →</a>
+      {{#unless user}}
+        <a href="/auth/register" class="btn btn-gold">Kutubxona kartasini olish</a>
+      {{else}}
+        <a href="/users/profile" class="btn btn-gold">Mening kabinetim</a>
+      {{/unless}}
+    </div>
+
+    <div class="mt-10 flex items-center gap-5">
+      <div class="flex -space-x-2">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-amber-700 border-2 border-ivory grid place-items-center text-cream text-xs font-semibold">A</div>
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 border-2 border-ivory grid place-items-center text-cream text-xs font-semibold">M</div>
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-wine to-[#3f0d10] border-2 border-ivory grid place-items-center text-cream text-xs font-semibold">S</div>
+        <div class="w-9 h-9 rounded-full bg-ink border-2 border-ivory grid place-items-center text-cream text-xs font-semibold">+9k</div>
+      </div>
+      <div class="text-sm text-ink/60">
+        <div class="text-amber-500">★★★★★ <span class="text-ink/80 font-medium">4.9</span></div>
+        9 200+ kitobxonning sevimli platformasi
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-3 gap-6 max-w-md border-t border-ink/10 pt-6">
+      <div><div class="font-display text-3xl text-ink">12k+</div><div class="text-xs uppercase tracking-wider text-ink/50">Kitoblar</div></div>
+      <div><div class="font-display text-3xl text-ink">340</div><div class="text-xs uppercase tracking-wider text-ink/50">Mualliflar</div></div>
+      <div><div class="font-display text-3xl text-ink">24/7</div><div class="text-xs uppercase tracking-wider text-ink/50">Online</div></div>
+    </div>
+  </div>
+
+  <!-- Book shelf mockup -->
+  <div class="relative">
+    <div class="absolute -inset-6 bg-gradient-to-br from-amber-100/60 to-forest-500/10 rounded-3xl blur-2xl"></div>
+    <div class="relative grid grid-cols-3 gap-3 p-6 bg-ivory rounded-3xl shadow-book border border-ink/5">
+      <div class="aspect-[2/3] rounded-md bg-gradient-to-b from-wine to-[#3f0d10] shadow-spine flex items-end p-3"><span class="font-display text-cream text-sm rotate-180 [writing-mode:vertical-rl]">The Atlas of Light</span></div>
+      <div class="aspect-[2/3] rounded-md bg-gradient-to-b from-forest-500 to-forest-700 shadow-spine flex items-end p-3 mt-6"><span class="font-display text-cream text-sm rotate-180 [writing-mode:vertical-rl]">Quiet Algorithms</span></div>
+      <div class="aspect-[2/3] rounded-md bg-gradient-to-b from-amber-500 to-amber-700 shadow-spine flex items-end p-3"><span class="font-display text-ink text-sm rotate-180 [writing-mode:vertical-rl]">Paper Kingdoms</span></div>
+      <div class="aspect-[2/3] rounded-md bg-gradient-to-b from-ink to-[#0d0907] shadow-spine flex items-end p-3 mt-4"><span class="font-display text-cream text-sm rotate-180 [writing-mode:vertical-rl]">Letters &amp; Lanterns</span></div>
+      <div class="aspect-[2/3] rounded-md bg-gradient-to-b from-[#a86b3c] to-[#5d3a1e] shadow-spine flex items-end p-3"><span class="font-display text-cream text-sm rotate-180 [writing-mode:vertical-rl]">Cartographer's Notes</span></div>
+      <div class="aspect-[2/3] rounded-md bg-gradient-to-b from-[#3b5778] to-[#1c2c40] shadow-spine flex items-end p-3 mt-8"><span class="font-display text-cream text-sm rotate-180 [writing-mode:vertical-rl]">Of Tides &amp; Time</span></div>
+    </div>
+
+    <!-- Floating "new" card -->
+    <div class="absolute -left-6 bottom-10 bg-ivory rounded-xl shadow-book p-3 w-44 border border-ink/5 rotate-[-4deg]">
+      <div class="text-[10px] uppercase tracking-wider text-forest-600 font-semibold">Yangi qo'shildi</div>
+      <div class="font-display text-sm mt-1 leading-tight">"Tunda yongan chiroq" — Said Ahmad</div>
+    </div>
+    <!-- Floating notification -->
+    <div class="absolute -right-4 top-6 bg-ink text-cream rounded-xl shadow-book p-3 w-52 rotate-[3deg]">
+      <div class="flex items-center gap-2 text-[10px] uppercase tracking-wider text-amber-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Telegram bot
+      </div>
+      <div class="text-xs mt-1.5 leading-relaxed">Kitobingiz tayyor! "Sehrli tog'" javonda sizni kutmoqda.</div>
+    </div>
+
+    <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[88%] h-3 bg-ink/15 blur-md rounded-full"></div>
+  </div>
+</section>
+
+<!-- ░░░ MARQUEE ░░░ -->
+<section class="-mx-6 md:-mx-10 mb-20 overflow-hidden border-y border-ink/10 bg-ivory/60 py-4">
+  <div class="flex gap-10 whitespace-nowrap animate-[marquee_30s_linear_infinite] font-display italic text-2xl text-ink/40">
+    <span>Adabiyot</span><span>·</span><span>Falsafa</span><span>·</span><span>Tarix</span><span>·</span>
+    <span>Ilm-fan</span><span>·</span><span>She'riyat</span><span>·</span><span>Romanlar</span><span>·</span>
+    <span>Biografiya</span><span>·</span><span>Bolalar uchun</span><span>·</span><span>Texnologiya</span><span>·</span>
+    <span>Adabiyot</span><span>·</span><span>Falsafa</span><span>·</span><span>Tarix</span><span>·</span>
+    <span>Ilm-fan</span><span>·</span><span>She'riyat</span><span>·</span><span>Romanlar</span>
+  </div>
+</section>
+<style>@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }</style>
+
+<!-- ░░░ FEATURES ░░░ -->
+<section class="rule-ornament mb-10">
+  <span class="font-display italic text-ink/60">— nimalar bor ichida —</span>
+</section>
+
+<section class="grid md:grid-cols-3 gap-6 mb-24">
+  <article class="card-paper p-7 hover:-translate-y-1 transition">
+    <div class="w-12 h-12 rounded-xl bg-forest-500/10 grid place-items-center text-forest-600 text-2xl">✦</div>
+    <h3 class="font-display text-2xl mt-4">Saralangan javonlar</h3>
+    <p class="mt-2 text-ink/65 leading-relaxed">Klassikadan zamonaviy ovozlargacha — qidiring, saralang va bir bosishda bron qiling.</p>
+  </article>
+  <article class="card-paper p-7 hover:-translate-y-1 transition">
+    <div class="w-12 h-12 rounded-xl bg-amber-100 grid place-items-center text-amber-700 text-2xl">✉</div>
+    <h3 class="font-display text-2xl mt-4">Iliq xatlar</h3>
+    <p class="mt-2 text-ink/65 leading-relaxed">Aktivatsiya, muddat eslatmasi va xush kelibsiz xatlari — har biri qo'lda yozilganday.</p>
+  </article>
+  <article class="card-paper p-7 hover:-translate-y-1 transition">
+    <div class="w-12 h-12 rounded-xl bg-wine/10 grid place-items-center text-wine text-2xl">◈</div>
+    <h3 class="font-display text-2xl mt-4">Telegram kutubxonachi</h3>
+    <p class="mt-2 text-ink/65 leading-relaxed">Bot bilan suhbatlashing: <code class="text-xs bg-ink/5 px-1.5 py-0.5 rounded">/books</code>, <code class="text-xs bg-ink/5 px-1.5 py-0.5 rounded">/mybooks</code> — bir lahzada.</p>
+  </article>
+  <article class="card-paper p-7 hover:-translate-y-1 transition">
+    <div class="w-12 h-12 rounded-xl bg-forest-500/10 grid place-items-center text-forest-600 text-2xl">⚡</div>
+    <h3 class="font-display text-2xl mt-4">Redis tezligi</h3>
+    <p class="mt-2 text-ink/65 leading-relaxed">Eng mashhur kitoblar keshlangan — sahifa qog'oz varag'idek tez ochiladi.</p>
+  </article>
+  <article class="card-paper p-7 hover:-translate-y-1 transition">
+    <div class="w-12 h-12 rounded-xl bg-amber-100 grid place-items-center text-amber-700 text-2xl">⌘</div>
+    <h3 class="font-display text-2xl mt-4">Rol-based panel</h3>
+    <p class="mt-2 text-ink/65 leading-relaxed">Admin, kutubxonachi, a'zo — har kim o'z eshigidan kiradi. Xavfsiz va aniq.</p>
+  </article>
+  <article class="card-paper p-7 hover:-translate-y-1 transition">
+    <div class="w-12 h-12 rounded-xl bg-wine/10 grid place-items-center text-wine text-2xl">☁</div>
+    <h3 class="font-display text-2xl mt-4">Muqova yuklash</h3>
+    <p class="mt-2 text-ink/65 leading-relaxed">Har bir kitobning o'z chehrasi bor — MinIO orqali tez va xavfsiz saqlanadi.</p>
+  </article>
+</section>
+
+<!-- ░░░ HOW IT WORKS ░░░ -->
+<section class="mb-24">
+  <div class="text-center mb-12">
+    <div class="text-xs uppercase tracking-[0.2em] text-amber-700 font-semibold">Qadamlar</div>
+    <h2 class="font-display text-4xl md:text-5xl mt-2">Uch qadamda kitobxon bo'ling</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6 relative">
+    <div class="absolute top-12 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-ink/20 to-transparent hidden md:block"></div>
+    {{#each (lookup . 'steps')}}{{/each}}
+
+    <div class="relative card-paper p-7 text-center">
+      <div class="mx-auto w-12 h-12 rounded-full bg-ivory border-2 border-amber-500 grid place-items-center font-display text-xl text-amber-700 relative z-10">1</div>
+      <h3 class="font-display text-xl mt-4">Ro'yxatdan o'ting</h3>
+      <p class="mt-2 text-sm text-ink/65">Emailga aktivatsiya xati keladi — bir bosishda kartangiz tayyor.</p>
+    </div>
+    <div class="relative card-paper p-7 text-center">
+      <div class="mx-auto w-12 h-12 rounded-full bg-ivory border-2 border-forest-500 grid place-items-center font-display text-xl text-forest-600 relative z-10">2</div>
+      <h3 class="font-display text-xl mt-4">Kitob tanlang</h3>
+      <p class="mt-2 text-sm text-ink/65">Janr, muallif yoki kayfiyat bo'yicha qidiring. Mavjudligi real vaqtda.</p>
+    </div>
+    <div class="relative card-paper p-7 text-center">
+      <div class="mx-auto w-12 h-12 rounded-full bg-ivory border-2 border-wine grid place-items-center font-display text-xl text-wine relative z-10">3</div>
+      <h3 class="font-display text-xl mt-4">O'qing &amp; qaytaring</h3>
+      <p class="mt-2 text-sm text-ink/65">Bot muddatdan oldin eslatadi. Hech qachon kechikmaysiz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ TELEGRAM SHOWCASE ░░░ -->
+<section class="grid lg:grid-cols-2 gap-10 items-center mb-24 card-paper p-8 md:p-12 bg-gradient-to-br from-ivory to-parch">
+  <div>
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ink text-cream text-xs font-semibold tracking-wider">
+      <span>✈</span> @LumenLibraryBot
+    </div>
+    <h2 class="font-display text-4xl md:text-5xl mt-4 leading-tight">Cho'ntakdagi kutubxonachi</h2>
+    <p class="mt-4 text-ink/70 leading-relaxed max-w-lg">
+      Telegram bot orqali kitob qidiring, o'zingiznikilarni ko'ring, muddat eslatmalarini oling —
+      brauzer ochmasdan, hammasi suhbat ichida.
+    </p>
+    <ul class="mt-6 space-y-2 text-sm text-ink/75">
+      <li class="flex gap-2"><span class="text-forest-600">✓</span> <code class="bg-ink/5 px-1.5 rounded">/start</code> — akkauntni bog'lash</li>
+      <li class="flex gap-2"><span class="text-forest-600">✓</span> <code class="bg-ink/5 px-1.5 rounded">/books</code> — yangi kelganlar</li>
+      <li class="flex gap-2"><span class="text-forest-600">✓</span> <code class="bg-ink/5 px-1.5 rounded">/mybooks</code> — sizdagi kitoblar</li>
+      <li class="flex gap-2"><span class="text-forest-600">✓</span> Avtomatik muddat eslatmasi</li>
+    </ul>
+  </div>
+
+  <div class="relative mx-auto w-full max-w-sm">
+    <div class="bg-ink rounded-[2rem] p-3 shadow-book">
+      <div class="bg-parch rounded-[1.6rem] p-4 min-h-[420px] flex flex-col gap-2">
+        <div class="text-center text-[10px] uppercase tracking-wider text-ink/40 pb-2 border-b border-ink/10">Lumen Bot · online</div>
+        <div class="self-start max-w-[80%] bg-ivory rounded-2xl rounded-tl-sm px-3 py-2 text-sm shadow-sm">Salom Aziz! 👋 Sizga qanday yordam beray?</div>
+        <div class="self-end max-w-[80%] bg-forest-500 text-cream rounded-2xl rounded-tr-sm px-3 py-2 text-sm">/mybooks</div>
+        <div class="self-start max-w-[85%] bg-ivory rounded-2xl rounded-tl-sm px-3 py-2 text-sm shadow-sm">
+          📚 Sizda 2 ta kitob bor:<br/>
+          • <b>O'tkan kunlar</b> — 3 kun qoldi<br/>
+          • <b>Sariq devni minib</b> — 8 kun qoldi
+        </div>
+        <div class="self-end max-w-[80%] bg-forest-500 text-cream rounded-2xl rounded-tr-sm px-3 py-2 text-sm">/books fantastika</div>
+        <div class="self-start max-w-[85%] bg-ivory rounded-2xl rounded-tl-sm px-3 py-2 text-sm shadow-sm">✨ 14 ta natija topildi. Birinchisi: <b>Dune</b> — Frank Herbert</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ TESTIMONIALS ░░░ -->
+<section class="mb-24">
+  <div class="text-center mb-10">
+    <div class="text-xs uppercase tracking-[0.2em] text-amber-700 font-semibold">Kitobxonlar so'zi</div>
+    <h2 class="font-display text-4xl md:text-5xl mt-2">Sahifalar ortidagi ovozlar</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6">
+    <figure class="card-paper p-7">
+      <div class="font-display text-3xl text-amber-500 leading-none">"</div>
+      <blockquote class="mt-2 text-ink/75 leading-relaxed">Telegram bot tufayli muddatni unutmayapman. Kutubxonaga borishdan ko'ra qulayroq.</blockquote>
+      <figcaption class="mt-5 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-700 grid place-items-center text-cream font-semibold">D</div>
+        <div><div class="font-semibold text-sm">Dilnoza R.</div><div class="text-xs text-ink/50">Talaba, Toshkent</div></div>
+      </figcaption>
+    </figure>
+    <figure class="card-paper p-7 md:-translate-y-3 border-amber-400/40">
+      <div class="font-display text-3xl text-amber-500 leading-none">"</div>
+      <blockquote class="mt-2 text-ink/75 leading-relaxed">Admin panel juda sodda. Bir kunda 200+ kitobni kataloglashtirdim. Bu — sehr.</blockquote>
+      <figcaption class="mt-5 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 grid place-items-center text-cream font-semibold">B</div>
+        <div><div class="font-semibold text-sm">Bekzod M.</div><div class="text-xs text-ink/50">Kutubxonachi</div></div>
+      </figcaption>
+    </figure>
+    <figure class="card-paper p-7">
+      <div class="font-display text-3xl text-amber-500 leading-none">"</div>
+      <blockquote class="mt-2 text-ink/75 leading-relaxed">Dizayni shunaqayam yoqimliki — har kuni ochgim keladi. Kitob o'qish odat bo'lib qoldi.</blockquote>
+      <figcaption class="mt-5 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-wine to-[#3f0d10] grid place-items-center text-cream font-semibold">S</div>
+        <div><div class="font-semibold text-sm">Sevara A.</div><div class="text-xs text-ink/50">O'qituvchi</div></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ░░░ FAQ ░░░ -->
+<section class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 mb-24">
+  <div>
+    <div class="text-xs uppercase tracking-[0.2em] text-amber-700 font-semibold">Savol-javob</div>
+    <h2 class="font-display text-4xl md:text-5xl mt-2 leading-tight">Tez-tez beriladigan savollar</h2>
+    <p class="mt-4 text-ink/65">Javobini topa olmadingizmi? <a href="mailto:hello@lumen.lib" class="text-forest-600 underline">Bizga yozing</a> — javob beramiz.</p>
+  </div>
+  <div class="space-y-3">
+    <details class="card-paper p-5 group" open>
+      <summary class="cursor-pointer flex justify-between items-center font-display text-lg">Ro'yxatdan o'tish bepulmi?<span class="text-amber-600 group-open:rotate-45 transition">+</span></summary>
+      <p class="mt-3 text-ink/65 text-sm leading-relaxed">Ha, butunlay bepul. Faqat email tasdiqlash kerak.</p>
+    </details>
+    <details class="card-paper p-5 group">
+      <summary class="cursor-pointer flex justify-between items-center font-display text-lg">Bir vaqtda nechta kitob olsam bo'ladi?<span class="text-amber-600 group-open:rotate-45 transition">+</span></summary>
+      <p class="mt-3 text-ink/65 text-sm leading-relaxed">A'zolar bir vaqtda 3 tagacha kitob ola oladi. Muddat — 14 kun.</p>
+    </details>
+    <details class="card-paper p-5 group">
+      <summary class="cursor-pointer flex justify-between items-center font-display text-lg">Telegram botni qanday ulayman?<span class="text-amber-600 group-open:rotate-45 transition">+</span></summary>
+      <p class="mt-3 text-ink/65 text-sm leading-relaxed">Profil sahifasidagi tugma orqali botga o'ting va <code class="bg-ink/5 px-1 rounded">/start</code> bosing. Tamom.</p>
+    </details>
+    <details class="card-paper p-5 group">
+      <summary class="cursor-pointer flex justify-between items-center font-display text-lg">Kitob kechiksa nima bo'ladi?<span class="text-amber-600 group-open:rotate-45 transition">+</span></summary>
+      <p class="mt-3 text-ink/65 text-sm leading-relaxed">Bot 3 kun oldin va kechikkan kuni eslatma yuboradi. Jarima yo'q, faqat iltimos.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ░░░ CTA ░░░ -->
+<section class="relative overflow-hidden rounded-3xl bg-ink text-cream p-10 md:p-16 mb-12 shadow-book">
+  <div class="absolute -top-20 -right-20 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl"></div>
+  <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-forest-500/20 rounded-full blur-3xl"></div>
+  <div class="relative grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
+    <div>
+      <h2 class="font-display text-4xl md:text-5xl leading-tight">Birinchi kitobingizni<br/><span class="italic text-amber-400">bugun</span> oching.</h2>
+      <p class="mt-4 text-cream/70 max-w-lg leading-relaxed">12 000+ asar sizni javonda kutmoqda. Ro'yxatdan o'ting va Lumen kartangizni oling — bepul, abadiy.</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      {{#unless user}}
+        <a href="/auth/register" class="btn btn-gold w-full justify-center text-base py-3">Karta olish — bepul</a>
+        <a href="/books" class="btn w-full justify-center text-base py-3 bg-cream/10 text-cream hover:bg-cream/20">Avval ko'rib chiqaman</a>
+      {{else}}
+        <a href="/books" class="btn btn-gold w-full justify-center text-base py-3">Kolleksiyaga kirish</a>
+      {{/unless}}
+    </div>
+  </div>
+</section>

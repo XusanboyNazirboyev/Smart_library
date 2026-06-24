@@ -1,0 +1,40 @@
+<section class="grid lg:grid-cols-2 gap-10 items-stretch max-w-5xl mx-auto">
+  <aside class="relative hidden lg:flex flex-col justify-between p-10 rounded-2xl bg-ink text-cream overflow-hidden">
+    <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 20% 30%, #c4811f 0%, transparent 40%), radial-gradient(circle at 80% 80%, #2f5d4a 0%, transparent 45%);"></div>
+    <div class="relative">
+      <span class="text-[11px] uppercase tracking-[0.3em] text-amber-400">Library card · welcome back</span>
+      <h2 class="font-display text-4xl mt-4 leading-tight">A familiar chapter awaits.</h2>
+      <p class="text-cream/70 mt-3 leading-relaxed">Sign in to pick up where you left off — your borrowed titles and reading history are right here.</p>
+    </div>
+    <blockquote class="relative font-display italic text-cream/85 text-lg border-l-2 border-amber-400 pl-4">
+      "We read to know we're not alone."
+      <footer class="text-xs not-italic font-sans mt-2 text-cream/55 tracking-wider uppercase">— C.S. Lewis</footer>
+    </blockquote>
+  </aside>
+
+  <div class="card-paper p-8 md:p-10">
+    <span class="text-[11px] uppercase tracking-[0.25em] text-amber-700">Member sign in</span>
+    <h1 class="font-display text-4xl mt-2">Welcome back.</h1>
+    <p class="text-ink/60 mt-2">Enter your credentials to open your reading room.</p>
+
+    {{#if message}}
+      <div class="mt-5 p-3 rounded-md bg-amber-100 border border-amber-400/40 text-amber-700 text-sm">{{message}}</div>
+    {{/if}}
+
+    <form method="POST" action="/auth/login" class="mt-7 space-y-5">
+      <div>
+        <label class="label">Email address</label>
+        <input type="email" name="email" class="input" placeholder="reader@lumen.lib" required />
+      </div>
+      <div>
+        <label class="label">Password</label>
+        <input type="password" name="password" class="input" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn btn-primary w-full">Open my shelf →</button>
+    </form>
+
+    <p class="text-center text-sm text-ink/60 mt-6">
+      New to Lumen? <a href="/auth/register" class="link">Request a library card</a>
+    </p>
+  </div>
+</section>

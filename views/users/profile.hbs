@@ -1,0 +1,49 @@
+<section class="max-w-3xl mx-auto">
+  <div class="card-paper overflow-hidden">
+    <div class="relative h-36 bg-gradient-to-br from-ink via-forest-700 to-wine">
+      <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 30% 50%, #d99b3a 0%, transparent 40%);"></div>
+    </div>
+
+    <div class="px-8 pb-8 -mt-12 relative">
+      <div class="w-24 h-24 rounded-2xl bg-amber-500 text-ink font-display text-4xl grid place-items-center shadow-book border-4 border-ivory">
+        {{user.fullName.[0]}}
+      </div>
+      <div class="mt-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 class="font-display text-4xl">{{user.fullName}}</h1>
+          <p class="text-ink/55 mt-1">{{user.email}}</p>
+        </div>
+        <div class="flex gap-2">
+          {{#if (eq user.role 'ADMIN')}}<span class="badge b-red">Administrator</span>{{else}}<span class="badge b-green">Member in good standing</span>{{/if}}
+          {{#if user.isActive}}<span class="badge b-gold">Active</span>{{/if}}
+        </div>
+      </div>
+
+      <hr class="my-7 border-ink/10" />
+
+      <dl class="grid sm:grid-cols-2 gap-6">
+        <div>
+          <dt class="text-[11px] uppercase tracking-wider text-ink/45">Full name</dt>
+          <dd class="font-display text-lg mt-1">{{user.fullName}}</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] uppercase tracking-wider text-ink/45">Email</dt>
+          <dd class="font-display text-lg mt-1">{{user.email}}</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] uppercase tracking-wider text-ink/45">Role</dt>
+          <dd class="font-display text-lg mt-1">{{user.role}}</dd>
+        </div>
+        <div>
+          <dt class="text-[11px] uppercase tracking-wider text-ink/45">Member since</dt>
+          <dd class="font-display text-lg mt-1">{{user.createdAt}}</dd>
+        </div>
+      </dl>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/users/profile/edit" class="btn btn-primary">Edit profile</a>
+        <a href="/borrows/my" class="btn btn-ghost">My borrowed books</a>
+      </div>
+    </div>
+  </div>
+</section>

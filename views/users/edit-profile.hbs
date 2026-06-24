@@ -1,0 +1,22 @@
+<a href="/users/profile" class="inline-flex items-center gap-2 text-sm text-ink/60 hover:text-ink mb-6">← Back to profile</a>
+
+<section class="max-w-2xl mx-auto card-paper p-8 md:p-10">
+  <span class="text-[11px] uppercase tracking-[0.25em] text-amber-700">Library card · revise</span>
+  <h1 class="font-display text-4xl mt-2">Update your details.</h1>
+  <p class="text-ink/60 mt-2">Change your name or set a new password — leave a field empty to keep it as is.</p>
+
+  <form method="POST" action="/users/profile/edit" class="mt-7 space-y-5">
+    <div>
+      <label class="label">Full name</label>
+      <input type="text" name="fullName" class="input" value="{{user.fullName}}" />
+    </div>
+    <div>
+      <label class="label">New password <span class="lowercase text-ink/40 font-normal normal-case">— leave blank to keep current</span></label>
+      <input type="password" name="newPassword" class="input" placeholder="Min 6 characters" />
+    </div>
+    <div class="flex gap-3 pt-3">
+      <button type="submit" class="btn btn-primary">Save changes</button>
+      <a href="/users/profile" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</section>

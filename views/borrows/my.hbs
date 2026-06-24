@@ -1,0 +1,63 @@
+<section class="flex flex-wrap items-end justify-between gap-4 mb-8">
+  <div>
+    <span class="text-[11px] uppercase tracking-[0.3em] text-amber-700">Your reading room</span>
+    <h1 class="font-display text-5xl mt-2 leading-none">My shelf.</h1>
+    <p class="text-ink/60 mt-2">The titles you've checked out, past and present.</p>
+  </div>
+  <a href="/books" class="btn btn-gold">Browse the collection</a>
+</section>
+
+{{#if message}}
+  <div class="mb-6 p-3 rounded-md bg-forest-500/10 border border-forest-500/30 text-forest-700 text-sm">{{message}}</div>
+{{/if}}
+
+{{#if borrows.length}}
+  <section class="card-paper overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-parch/70 text-ink/60 text-[11px] uppercase tracking-wider">
+          <tr>
+            <th class="px-6 py-3 text-left">#</th>
+            <th class="px-6 py-3 text-left">Book</th>
+            <th class="px-6 py-3 text-left">Author</th>
+            <th class="px-6 py-3 text-left">Borrowed</th>
+            <th class="px-6 py-3 text-left">Returned</th>
+            <th class="px-6 py-3 text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-ink/5">
+          {{#each borrows}}
+            <tr class="hover:bg-amber-50/60 transition">
+              <td class="px-6 py-4 text-ink/45 font-mono text-xs">#{{this.id}}</td>
+              <td class="px-6 py-4 font-display text-base">{{this.book.title}}</td>
+              <td class="px-6 py-4 text-ink/65 italic">{{this.book.author}}</td>
+              <td class="px-6 py-4 text-ink/70">{{this.borrowedAt}}</td>
+              <td class="px-6 py-4">
+                {{#if this.returnedAt}}
+                  <span class="badge b-green">Returned · {{this.returnedAt}}</span>
+                {{else}}
+                  <span class="badge b-gold">On your shelf</span>
+                {{/if}}
+              </td>
+              <td class="px-6 py-4 text-right">
+                {{#unless this.returnedAt}}
+                  <form method="POST" action="/borrows/{{this.id}}/return" class="inline">
+                    <button class="btn btn-primary btn-sm">Return book</button>
+                  </form>
+                {{else}}
+                  <span class="text-ink/30">—</span>
+                {{/unless}}
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{{else}}
+  <section class="card-paper p-12 text-center">
+    <div class="font-display text-3xl">Your shelf is waiting.</div>
+    <p class="text-ink/55 mt-2 max-w-md mx-auto">You haven't borrowed anything yet. Wander the stacks and pick the first volume that catches your eye.</p>
+    <a href="/books" class="btn btn-gold mt-6 inline-flex">Discover books →</a>
+  </section>
+{{/if}}

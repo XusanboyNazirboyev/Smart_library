@@ -1,0 +1,40 @@
+<a href="/books" class="inline-flex items-center gap-2 text-sm text-ink/60 hover:text-ink mb-6">← Back to the collection</a>
+
+<section class="max-w-3xl mx-auto card-paper p-8 md:p-10">
+  <span class="text-[11px] uppercase tracking-[0.25em] text-amber-700">Catalogue · new entry</span>
+  <h1 class="font-display text-4xl mt-2">Add a new title.</h1>
+  <p class="text-ink/60 mt-2">A clean catalogue is a happy librarian. Fill out the details below.</p>
+
+  <form method="POST" action="/books" enctype="multipart/form-data" class="mt-8 grid sm:grid-cols-2 gap-5">
+    <div class="sm:col-span-2">
+      <label class="label">Title</label>
+      <input type="text" name="title" class="input" placeholder="The Atlas of Light" required />
+    </div>
+    <div>
+      <label class="label">Author</label>
+      <input type="text" name="author" class="input" placeholder="J. R. Solberg" required />
+    </div>
+    <div>
+      <label class="label">ISBN</label>
+      <input type="text" name="isbn" class="input" placeholder="978-…" required />
+    </div>
+    <div>
+      <label class="label">Published year</label>
+      <input type="number" name="publishedYear" class="input" placeholder="1956" required />
+    </div>
+    <div>
+      <label class="label">Available copies</label>
+      <input type="number" name="availableCopies" class="input" placeholder="3" required />
+    </div>
+    <div class="sm:col-span-2">
+      <label class="label">Cover image</label>
+      <input type="file" name="coverImage" accept="image/*"
+        class="input file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-ink file:text-cream file:font-semibold file:cursor-pointer hover:file:bg-forest-500" />
+      <p class="text-xs text-ink/50 mt-1">JPG or PNG, portrait orientation looks best.</p>
+    </div>
+    <div class="sm:col-span-2 flex gap-3 pt-3">
+      <button type="submit" class="btn btn-gold">Add to catalogue</button>
+      <a href="/books" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</section>

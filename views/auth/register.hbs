@@ -1,0 +1,44 @@
+<section class="grid lg:grid-cols-2 gap-10 items-stretch max-w-5xl mx-auto">
+  <div class="card-paper p-8 md:p-10 order-2 lg:order-1">
+    <span class="text-[11px] uppercase tracking-[0.25em] text-amber-700">New member</span>
+    <h1 class="font-display text-4xl mt-2">Request your card.</h1>
+    <p class="text-ink/60 mt-2">A short form, an activation letter, and you're in.</p>
+
+    {{#if message}}
+      <div class="mt-5 p-3 rounded-md bg-amber-100 border border-amber-400/40 text-amber-700 text-sm">{{message}}</div>
+    {{/if}}
+
+    <form method="POST" action="/auth/register" class="mt-7 space-y-5">
+      <div>
+        <label class="label">Full name</label>
+        <input type="text" name="fullName" class="input" placeholder="Ada Lovelace" required />
+      </div>
+      <div>
+        <label class="label">Email address</label>
+        <input type="email" name="email" class="input" placeholder="reader@lumen.lib" required />
+      </div>
+      <div>
+        <label class="label">Password</label>
+        <input type="password" name="password" class="input" placeholder="At least 6 characters" required />
+      </div>
+      <button type="submit" class="btn btn-gold w-full">Mail my activation letter</button>
+    </form>
+
+    <p class="text-center text-sm text-ink/60 mt-6">
+      Already a member? <a href="/auth/login" class="link">Sign in here</a>
+    </p>
+  </div>
+
+  <aside class="relative hidden lg:flex flex-col justify-between p-10 rounded-2xl bg-forest-700 text-cream overflow-hidden order-1 lg:order-2">
+    <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 80% 20%, #d99b3a 0%, transparent 40%), radial-gradient(circle at 20% 90%, #7a1f24 0%, transparent 50%);"></div>
+    <div class="relative">
+      <span class="text-[11px] uppercase tracking-[0.3em] text-amber-400">Three small steps</span>
+      <h2 class="font-display text-4xl mt-4 leading-tight">Your first book is a signature away.</h2>
+    </div>
+    <ol class="relative space-y-4 text-cream/85">
+      <li class="flex gap-3"><span class="font-display text-amber-400 text-xl leading-none">i.</span> Fill in your details — only the essentials.</li>
+      <li class="flex gap-3"><span class="font-display text-amber-400 text-xl leading-none">ii.</span> Open the activation letter we send to your inbox.</li>
+      <li class="flex gap-3"><span class="font-display text-amber-400 text-xl leading-none">iii.</span> Wander the stacks and borrow your first volume.</li>
+    </ol>
+  </aside>
+</section>

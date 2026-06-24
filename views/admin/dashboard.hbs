@@ -1,0 +1,90 @@
+<section class="flex flex-wrap items-end justify-between gap-4 mb-8">
+  <div>
+    <span class="text-[11px] uppercase tracking-[0.3em] text-amber-700">Head librarian</span>
+    <h1 class="font-display text-5xl mt-2 leading-none">The desk.</h1>
+    <p class="text-ink/60 mt-2 max-w-xl">Oversee members, curate the catalogue, and keep the library humming.</p>
+  </div>
+  <div class="flex gap-3">
+    <a href="/borrows/all" class="btn btn-ghost">Borrow log</a>
+    <a href="/books/new" class="btn btn-gold">+ Add a title</a>
+  </div>
+</section>
+
+<section class="grid sm:grid-cols-3 gap-5 mb-10">
+  <div class="card-paper p-6">
+    <div class="text-[11px] uppercase tracking-wider text-ink/50">Total members</div>
+    <div class="font-display text-4xl mt-1">{{users.length}}</div>
+  </div>
+  <div class="card-paper p-6">
+    <div class="text-[11px] uppercase tracking-wider text-ink/50">Active</div>
+    <div class="font-display text-4xl mt-1 text-forest-600">
+      {{#each users}}{{#if this.isActive}}·{{/if}}{{/each}}
+      <span>{{#with users}}{{length}}{{/with}}</span>
+    </div>
+  </div>
+  <div class="card-paper p-6">
+    <div class="text-[11px] uppercase tracking-wider text-ink/50">Administrators</div>
+    <div class="font-display text-4xl mt-1 text-wine">
+      {{#each users}}{{#if (eq this.role 'ADMIN')}}●{{/if}}{{/each}}
+    </div>
+  </div>
+</section>
+
+<section class="card-paper overflow-hidden">
+  <header class="px-6 py-5 border-b border-ink/10 flex items-center justify-between">
+    <h2 class="font-display text-2xl">Members ledger</h2>
+    <span class="text-xs uppercase tracking-wider text-ink/45">{{users.length}} entries</span>
+  </header>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-parch/70 text-ink/60 text-[11px] uppercase tracking-wider">
+        <tr>
+          <th class="px-6 py-3 text-left">#</th>
+          <th class="px-6 py-3 text-left">Member</th>
+          <th class="px-6 py-3 text-left">Email</th>
+          <th class="px-6 py-3 text-left">Role</th>
+          <th class="px-6 py-3 text-left">Status</th>
+          <th class="px-6 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-ink/5">
+        {{#each users}}
+          <tr class="hover:bg-amber-50/60 transition">
+            <td class="px-6 py-4 text-ink/45 font-mono text-xs">#{{this.id}}</td>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-forest-500 text-cream grid place-items-center font-semibold">{{this.fullName.[0]}}</span>
+                <span class="font-display text-base">{{this.fullName}}</span>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-ink/70">{{this.email}}</td>
+            <td class="px-6 py-4">
+              {{#if (eq this.role 'ADMIN')}}<span class="badge b-red">Admin</span>{{else}}<span class="badge b-ink">Member</span>{{/if}}
+            </td>
+            <td class="px-6 py-4">
+              {{#if this.isActive}}<span class="badge b-green">Active</span>{{else}}<span class="badge b-gold">Inactive</span>{{/if}}
+            </td>
+            <td class="px-6 py-4 text-right">
+              {{#unless (eq this.id ../currentUser.id)}}
+                <div class="inline-flex gap-2">
+                  {{#if this.isActive}}
+                    <form method="POST" action="/users/admin/{{this.id}}/block" class="inline">
+                      <button class="btn btn-ghost btn-sm">Block</button>
+                    </form>
+                  {{/if}}
+                  <form method="POST" action="/users/admin/{{this.id}}?_method=DELETE" class="inline"
+                    onsubmit="return confirm('Remove this member from the register?')">
+                    <button class="btn btn-wine btn-sm">Delete</button>
+                  </form>
+                </div>
+              {{else}}
+                <span class="text-ink/30">— you —</span>
+              {{/unless}}
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</section>

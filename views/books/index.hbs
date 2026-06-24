@@ -1,0 +1,60 @@
+<section class="flex flex-wrap items-end justify-between gap-4 mb-8">
+  <div>
+    <span class="text-[11px] uppercase tracking-[0.3em] text-amber-700">The collection</span>
+    <h1 class="font-display text-5xl mt-2 leading-none">The reading room.</h1>
+    <p class="text-ink/60 mt-2 max-w-xl">Search the stacks, follow your favourite authors, and borrow what catches your eye.</p>
+  </div>
+  {{#if (eq user.role 'ADMIN')}}
+    <a href="/books/new" class="btn btn-gold">+ Add a new title</a>
+  {{/if}}
+</section>
+
+{{#if message}}
+  <div class="mb-6 p-3 rounded-md bg-forest-500/10 border border-forest-500/30 text-forest-700 text-sm">{{message}}</div>
+{{/if}}
+
+<form method="GET" action="/books" class="mb-10">
+  <div class="relative max-w-2xl">
+    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-ink/40">⌕</span>
+    <input
+      type="text"
+      name="search"
+      class="input pl-11 pr-28 h-12 text-base"
+      placeholder="Search by title or author…"
+      value="{{search}}"
+    />
+    <button class="btn btn-primary btn-sm absolute right-2 top-1/2 -translate-y-1/2">Search</button>
+  </div>
+</form>
+
+<section class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+  {{#each books}}
+    <article class="card-paper book-card group pl-3 flex flex-col">
+      <div class="relative">
+        {{#if this.coverImage}}
+          <img src="{{this.coverImage}}" alt="{{this.title}}" class="w-full h-56 object-cover rounded-tr-2xl rounded-bl-md" />
+        {{else}}
+          <div class="w-full h-56 rounded-tr-2xl rounded-bl-md bg-gradient-to-br from-amber-100 to-parch flex items-center justify-center">
+            <span class="font-display text-6xl text-amber-600/40">{{this.title.[0]}}</span>
+          </div>
+        {{/if}}
+        <span class="absolute top-3 right-3 {{#if (gt this.availableCopies 0)}}badge b-green{{else}}badge b-red{{/if}}">
+          {{#if (gt this.availableCopies 0)}}● {{this.availableCopies}} on shelf{{else}}● Borrowed{{/if}}
+        </span>
+      </div>
+      <div class="p-5 flex-1 flex flex-col">
+        <h3 class="font-display text-xl leading-snug line-clamp-2">{{this.title}}</h3>
+        <p class="text-sm text-ink/55 mt-1 italic">by {{this.author}}</p>
+        <div class="flex items-center justify-between mt-auto pt-4">
+          <span class="text-xs uppercase tracking-wider text-ink/40">{{this.publishedYear}}</span>
+          <a href="/books/{{this.id}}" class="text-sm font-semibold text-amber-700 hover:text-ink transition">Read more →</a>
+        </div>
+      </div>
+    </article>
+  {{else}}
+    <div class="col-span-full card-paper p-12 text-center">
+      <div class="font-display text-3xl text-ink/60">No volumes match your search.</div>
+      <p class="text-ink/50 mt-2">Try another title or browse the full collection.</p>
+    </div>
+  {{/each}}
+</section>

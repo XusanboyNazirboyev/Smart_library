@@ -1,0 +1,51 @@
+<section class="flex flex-wrap items-end justify-between gap-4 mb-8">
+  <div>
+    <span class="text-[11px] uppercase tracking-[0.3em] text-amber-700">Circulation desk</span>
+    <h1 class="font-display text-5xl mt-2 leading-none">The borrow log.</h1>
+    <p class="text-ink/60 mt-2">Every check-out, every return — chronicled.</p>
+  </div>
+  <a href="/users/admin/dashboard" class="btn btn-ghost">← Dashboard</a>
+</section>
+
+<section class="card-paper overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-parch/70 text-ink/60 text-[11px] uppercase tracking-wider">
+        <tr>
+          <th class="px-6 py-3 text-left">#</th>
+          <th class="px-6 py-3 text-left">Member</th>
+          <th class="px-6 py-3 text-left">Book</th>
+          <th class="px-6 py-3 text-left">Borrowed at</th>
+          <th class="px-6 py-3 text-left">Status</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-ink/5">
+        {{#each borrows}}
+          <tr class="hover:bg-amber-50/60 transition">
+            <td class="px-6 py-4 text-ink/45 font-mono text-xs">#{{this.id}}</td>
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-forest-500 text-cream grid place-items-center font-semibold">{{this.user.fullName.[0]}}</span>
+                <div>
+                  <div class="font-display text-base leading-tight">{{this.user.fullName}}</div>
+                  <div class="text-xs text-ink/50">{{this.user.email}}</div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4 font-display">{{this.book.title}}</td>
+            <td class="px-6 py-4 text-ink/70">{{this.borrowedAt}}</td>
+            <td class="px-6 py-4">
+              {{#if this.returnedAt}}
+                <span class="badge b-green">Returned</span>
+              {{else}}
+                <span class="badge b-gold">Out on loan</span>
+              {{/if}}
+            </td>
+          </tr>
+        {{else}}
+          <tr><td colspan="5" class="px-6 py-12 text-center text-ink/55 font-display text-xl">No borrows on record yet.</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</section>
