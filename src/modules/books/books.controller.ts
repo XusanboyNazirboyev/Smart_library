@@ -162,6 +162,6 @@ export class BooksController {
       dto.coverImage = url;
     }
     await this.booksService.create(dto);
-    return res.redirect('/books');
+    return res.redirect('/users/admin/dashboard');
   }
 }

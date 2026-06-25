@@ -26,7 +26,7 @@ export class BorrowsController {
     try {
       await this.borrowsService.borrowBook(user.id, +bookId);
 
-      return res.redirect('/borrows/ny');
+      return res.redirect('/borrows/my');
     } catch (error:any) {
       return res.redirect(
         `/books/${bookId}?error=${encodeURIComponent(error.message)}`,
