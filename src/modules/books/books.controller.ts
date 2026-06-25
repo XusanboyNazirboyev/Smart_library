@@ -65,14 +65,17 @@ export class BooksController {
     status: 200,
     description: 'Book details',
   })
-  @UseGuards(JwtAuthGuard)
-  async bookDetailPage(
+  async detail(
     @Param('id') id: string,
+    @Query('error') error: string,
     @Res() res: Response,
-    @CurrentUser() user: any,
   ) {
     const book = await this.booksService.findOne(+id);
-    return res.render('books/detail', { book, user });
+
+    return res.render('books/detail', {
+      book,
+      error,
+    });
   }
 
   @Get(':id/edit')

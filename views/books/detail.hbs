@@ -1,62 +1,95 @@
-<a href="/books" class="inline-flex items-center gap-2 text-sm text-ink/60 hover:text-ink mb-8">← Back to the collection</a>
+<a
+  href='/books'
+  class='inline-flex items-center gap-2 text-sm text-ink/60 hover:text-ink mb-8'
+>← Back to the collection</a>
 
-<section class="grid md:grid-cols-[320px_1fr] gap-10 items-start">
-  <div class="relative">
-    <div class="absolute -inset-4 bg-gradient-to-br from-amber-100/70 to-forest-500/10 rounded-3xl blur-xl"></div>
+<section class='grid md:grid-cols-[320px_1fr] gap-10 items-start'>
+  <div class='relative'>
+    <div
+      class='absolute -inset-4 bg-gradient-to-br from-amber-100/70 to-forest-500/10 rounded-3xl blur-xl'
+    ></div>
     {{#if book.coverImage}}
-      <img src="{{book.coverImage}}" alt="{{book.title}}" class="relative w-full aspect-[2/3] object-cover rounded-2xl shadow-book border-l-[10px] border-wine" />
+      <img
+        src='{{book.coverImage}}'
+        alt='{{book.title}}'
+        class='relative w-full aspect-[2/3] object-cover rounded-2xl shadow-book border-l-[10px] border-wine'
+      />
     {{else}}
-      <div class="relative w-full aspect-[2/3] rounded-2xl shadow-book border-l-[10px] border-wine bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center">
-        <span class="font-display text-8xl text-cream/90">{{book.title.[0]}}</span>
+      <div
+        class='relative w-full aspect-[2/3] rounded-2xl shadow-book border-l-[10px] border-wine bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center'
+      >
+        <span
+          class='font-display text-8xl text-cream/90'
+        >{{book.title.[0]}}</span>
       </div>
     {{/if}}
   </div>
 
   <div>
-    <span class="text-[11px] uppercase tracking-[0.3em] text-amber-700">Catalogue №{{book.id}}</span>
-    <h1 class="font-display text-5xl leading-tight mt-2">{{book.title}}</h1>
-    <p class="text-xl text-ink/65 italic mt-2">by {{book.author}}</p>
+    <span
+      class='text-[11px] uppercase tracking-[0.3em] text-amber-700'
+    >Catalogue №{{book.id}}</span>
+    <h1 class='font-display text-5xl leading-tight mt-2'>{{book.title}}</h1>
+    <p class='text-xl text-ink/65 italic mt-2'>by {{book.author}}</p>
 
-    <div class="flex flex-wrap gap-2 mt-5">
+    <div class='flex flex-wrap gap-2 mt-5'>
       {{#if (gt book.availableCopies 0)}}
-        <span class="badge b-green">● {{book.availableCopies}} copies available</span>
+        <span class='badge b-green'>●
+          {{book.availableCopies}}
+          copies available</span>
       {{else}}
-        <span class="badge b-red">● Currently borrowed</span>
+        <span class='badge b-red'>● Currently borrowed</span>
       {{/if}}
-      <span class="badge b-gold">First printed {{book.publishedYear}}</span>
-      <span class="badge b-ink">ISBN {{book.isbn}}</span>
+      <span class='badge b-gold'>First printed {{book.publishedYear}}</span>
+      <span class='badge b-ink'>ISBN {{book.isbn}}</span>
     </div>
 
-    <hr class="my-8 border-ink/10" />
+    <hr class='my-8 border-ink/10' />
 
-    <dl class="grid sm:grid-cols-3 gap-6 text-sm">
+    <dl class='grid sm:grid-cols-3 gap-6 text-sm'>
       <div>
-        <dt class="text-[11px] uppercase tracking-wider text-ink/45">Author</dt>
-        <dd class="font-display text-lg mt-1">{{book.author}}</dd>
+        <dt class='text-[11px] uppercase tracking-wider text-ink/45'>Author</dt>
+        <dd class='font-display text-lg mt-1'>{{book.author}}</dd>
       </div>
       <div>
-        <dt class="text-[11px] uppercase tracking-wider text-ink/45">Published</dt>
-        <dd class="font-display text-lg mt-1">{{book.publishedYear}}</dd>
+        <dt
+          class='text-[11px] uppercase tracking-wider text-ink/45'
+        >Published</dt>
+        <dd class='font-display text-lg mt-1'>{{book.publishedYear}}</dd>
       </div>
       <div>
-        <dt class="text-[11px] uppercase tracking-wider text-ink/45">Catalogue</dt>
-        <dd class="font-display text-lg mt-1">№{{book.id}}</dd>
+        <dt
+          class='text-[11px] uppercase tracking-wider text-ink/45'
+        >Catalogue</dt>
+        <dd class='font-display text-lg mt-1'>№{{book.id}}</dd>
       </div>
     </dl>
 
-    <div class="mt-10 flex flex-wrap gap-3">
+    <div class='mt-10 flex flex-wrap gap-3'>
       {{#if (eq user.role 'ADMIN')}}
-        <a href="/books/{{book.id}}/edit" class="btn btn-primary">Edit details</a>
-        <form method="POST" action="/books/{{book.id}}?_method=DELETE" onsubmit="return confirm('Remove this title from the catalogue?')">
-          <button type="submit" class="btn btn-wine">Remove from catalogue</button>
+        <a href='/books/{{book.id}}/edit' class='btn btn-primary'>Edit details</a>
+        <form
+          method='POST'
+          action='/books/{{book.id}}?_method=DELETE'
+          onsubmit="return confirm('Remove this title from the catalogue?')"
+        >
+          <button type='submit' class='btn btn-wine'>Remove from catalogue</button>
         </form>
       {{else}}
+        {{#if error}}
+          <div class='alert alert-danger'>
+            {{error}}
+          </div>
+        {{/if}}
         {{#if (gt book.availableCopies 0)}}
-          <form method="POST" action="/borrows/{{book.id}}">
-            <button type="submit" class="btn btn-gold">📖 Borrow this book</button>
+          <form method='POST' action='/borrows/{{book.id}}'>
+            <button type='submit' class='btn btn-gold'>📖 Borrow this book</button>
           </form>
         {{else}}
-          <button disabled class="btn btn-ghost opacity-60 cursor-not-allowed">Currently unavailable</button>
+          <button
+            disabled
+            class='btn btn-ghost opacity-60 cursor-not-allowed'
+          >Currently unavailable</button>
         {{/if}}
       {{/if}}
     </div>

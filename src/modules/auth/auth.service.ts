@@ -150,6 +150,7 @@ export class AuthService implements OnModuleInit {
 
     return res.redirect('back');
   }
+  
 
   async logout(res: Response) {
     res.clearCookie('accessToken');

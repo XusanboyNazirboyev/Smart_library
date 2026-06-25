@@ -18,14 +18,20 @@ export class BorrowsController {
   @ApiOperation({
     summary: 'Borrow book',
   })
-  @UseGuards(JwtAuthGuard)
-  async borrowBook(
+  async borrow(
     @Param('bookId') bookId: string,
-    @Req() req: any,
+    @CurrentUser() user: any,
     @Res() res: Response,
   ) {
-    await this.borrowsService.borrowBook(req.user.id, +bookId);
-    return res.redirect(`/books/${bookId}?message=Book borrowed successfully`);
+    try {
+      await this.borrowsService.borrowBook(user.id, +bookId);
+
+      return res.redirect('/borrows/ny');
+    } catch (error:any) {
+      return res.redirect(
+        `/books/${bookId}?error=${encodeURIComponent(error.message)}`,
+      );
+    }
   }
 
   @Post(':id/return')

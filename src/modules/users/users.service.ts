@@ -58,6 +58,9 @@ export class UsersService {
   async deleteUser(id: number, adminId: number) {
     if (id === adminId)
       throw new BadRequestException("You can't delete yourself");
+
+    await this.prisma.borrow.deleteMany({ where: { userId: id } });
+
     return this.prisma.user.delete({ where: { id } });
   }
 
